@@ -197,6 +197,7 @@ Bring-up and the Day 2 edge cluster are done. The VPC external connection isn't 
 
 Notes:
 * Day 2 components (Operations for networks, Log management) need their binaries in the VIS depot first. The bring-up download didn't include them, and a missing one fails the install with an OVF Tool 404 from `.../depot-service/content-gateway/PROD/COMP/<type>/`. Download them in VIS → Software Depot, then check `PROD/COMP/VRNI/` and `PROD/COMP/VRLI/`.
+* After deploying Operations for networks, run [scripts/configure_ops_networks_ntnx1.ps1](scripts/configure_ops_networks_ntnx1.ps1) (check only; add `-Apply` to make changes). It adds `uk-bhr-p-vc-2` and then the NSX VIP as data sources on the collector, with NSX IPFIX and latency collection turned on. It also checks, without changing anything, that VCF Operations' `VCF OPS NI` integration, which Fleet LCM creates with its own service account, and its vCenter and NSX adapters are receiving data.
 * While Log Management adds its VMSP worker, Fleet LCM returns 503/500 for several minutes as its pods move. The install carries on, and the deploy scripts keep polling.
 * Put overlay segments in **`vcf-overlay-TZ`**. The edges and hosts are members of that zone, not of `nsx-overlay-transportzone`.
 * Segments that should be reachable from the LAN need a subnet inside 192.168.110.0/24, because sw-1's `nsx-edge-in` filter drops anything else. The `bgp-test` /28 sits inside that block, so keep it out of the VPC external IP block, or delete the segment first.
